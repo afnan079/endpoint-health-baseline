@@ -1,0 +1,10 @@
+{ "Checks": [
+  {"Name":"BitLocker on system drive","Property":"BitLockerOn","Operator":"eq","Expected":true,"Severity":"High","NextStep":"Confirm TPM is ready and the recovery key is escrowed, then enable BitLocker."},
+  {"Name":"Defender real-time protection","Property":"DefenderRealTime","Operator":"eq","Expected":true,"Severity":"High","NextStep":"Check for a third-party antivirus or a policy conflict. Escalate if it was turned off by hand."},
+  {"Name":"Defender signature age (days)","Property":"SignatureAgeDays","Operator":"le","Expected":3,"Severity":"High","NextStep":"Run Update-MpSignature. If it fails, check proxy and DNS."},
+  {"Name":"Firewall on for all profiles","Property":"FirewallAllProfiles","Operator":"eq","Expected":true,"Severity":"High","NextStep":"Find which profile is off with Get-NetFirewallProfile and check Group Policy."},
+  {"Name":"Days since last update","Property":"DaysSinceLastUpdate","Operator":"le","Expected":45,"Severity":"High","NextStep":"Check Windows Update history and the update ring assignment."},
+  {"Name":"Free disk space (%)","Property":"FreeDiskPercent","Operator":"ge","Expected":15,"Severity":"Low","NextStep":"Run Storage Sense and look for large user profiles."},
+  {"Name":"Uptime (days)","Property":"UptimeDays","Operator":"le","Expected":14,"Severity":"Low","NextStep":"Ask the user to restart. Shut down with Fast Startup does not reset uptime."},
+  {"Name":"Local administrators","Property":"LocalAdministrators","Operator":"le","Expected":2,"Severity":"Low","NextStep":"Review members of the local Administrators group."}
+] }
